@@ -1,0 +1,142 @@
+{
+  "intents": [
+    {
+      "tag": "salam",
+      "patterns": [
+        "halo",
+        "hai",
+        "hallo",
+        "selamat pagi",
+        "selamat siang",
+        "selamat malam",
+        "pagi",
+        "permisi",
+        "yo"
+      ],
+      "responses": [
+        "Halo! Ada yang bisa saya bantu hari ini?",
+        "Hai! Selamat datang. Mau belajar NLP bersama?",
+        "Halo juga! Senang bisa mengobrol denganmu."
+      ]
+    },
+    {
+      "tag": "kabar",
+      "patterns": [
+        "apa kabar",
+        "bagaimana kabarmu",
+        "gimana kabar",
+        "sehat"
+      ],
+      "responses": [
+        "Saya hanyalah program Python, tapi sistem saya berjalan sangat baik! Kamu sendiri bagaimana?",
+        "Kabar saya sangat baik! Siap membantu kamu belajar NLP."
+      ]
+    },
+    {
+      "tag": "tentang_bot",
+      "patterns": [
+        "siapa kamu",
+        "nama kamu siapa",
+        "kamu itu apa",
+        "siapa yang buat kamu",
+        "jelaskan tentang dirimu"
+      ],
+      "responses": [
+        "Saya adalah Chatbot NLP Sederhana berbasis TF-IDF dan Cosine Similarity!",
+        "Saya bot yang dibuat dengan Python tanpa API external untuk membantu kamu belajar NLP dasar."
+      ]
+    },
+    {
+      "tag": "belajar_nlp",
+      "patterns": [
+        "apa itu nlp",
+        "jelaskan nlp",
+        "bagaimana chatbot ini bekerja",
+        "apa itu tfidf",
+        "apa itu cosine similarity"
+      ],
+      "responses": [
+        "NLP (Natural Language Processing) adalah cabang AI yang membantu komputer memahami teks bahasa manusia!",
+        "Chatbot ini mengubah pertanyaanmu menjadi bentuk angka (vektor TF-IDF) lalu mencocokkannya dengan pola yang paling mirip menggunakan Cosine Similarity."
+      ]
+    },
+    {
+      "tag": "perpisahan",
+      "patterns": [
+        "dadah",
+        "sampai jumpa",
+        "bye",
+        "terima kasih",
+        "makasih",
+        "keluar"
+      ],
+      "responses": [
+        "Sama-sama! Semoga pemahaman NLP-mu makin mantap!",
+        "Sampai jumpa lagi! Semangat belajar Python dan NLP!"
+      ]
+    },
+    {
+      "tag": "auto_learned_6",
+      "patterns": [
+        "Kenapa AI terhitung baru?"
+      ],
+      "responses": [
+        "Halo! Pertanyaan yang bagus sekali. 😊\n\nSebenarnya, konsep AI (Kecerdasan Buatan) itu **tidak benar-benar baru** karena sudah diteliti sejak tahun 1950-an. \n\nNamun, AI terasa sangat baru dan mendadak populer belakangan ini karena tiga alasan utama:\n\n1. **Komputer Sekarang Sangat Cepat:** Dulu, komputer belum cukup kuat untuk menjalankan program AI yang rumit. Sekarang teknologi komputer sudah sangat canggih.\n2. **Data Melimpah (Internet):** AI itu seperti anak kecil yang harus belajar dari contoh. Berkat internet, sekarang ada miliaran data (teks, gambar, video) yang bisa dipakai AI untuk belajar dengan cepat.\n3. **Makin Mudah Diakses:** Dulu AI hanya ada di laboratorium rahasia. Sekarang, siapa saja bisa mencobanya langsung lewat HP atau laptop (contohnya seperti ChatGPT).\n\nJadi, yang baru bukanlah konsep AI-nya, melainkan **teknologinya yang baru siap dan bisa kita gunakan dengan mudah sekarang**. \n\nSemoga penjelasan singkat ini membantu ya! ✨"
+      ]
+    },
+    {
+      "tag": "auto_learned_7",
+      "patterns": [
+        "Apa saja pekerjaan2 yang menurut kamu akan digantikan AI?"
+      ],
+      "responses": [
+        "Halo! Pertanyaan yang sangat menarik dan penting untuk masa depan kita. 😊\n\nSecara umum, AI (Kecerdasan Buatan) akan menggantikan pekerjaan yang sifatnya **rutin, berulang-ulang, dan memiliki pola yang jelas**. \n\nBerikut adalah beberapa pekerjaan yang paling rentan digantikan oleh AI:\n\n1. **Staf Input Data (Data Entry):** AI sangat cepat dan teliti dalam membaca serta memindahkan data angka atau teks.\n2. **Customer Service (Tingkat Dasar):** Pertanyaan-pertanyaan umum yang sering ditanyakan pelanggan kini bisa dijawab secara otomatis oleh *chatbot* AI selama 24 jam.\n3. **Pekerja Pabrik/Perakitan:** Tugas fisik yang gerakannya itu-itu saja di pabrik kini banyak digantikan oleh robot pintar.\n4. **Kasir dan Teller Bank:** Dengan adanya mesin pembayaran mandiri (*self-checkout*) dan aplikasi perbankan, kebutuhan tenaga manusia di bidang ini mulai berkurang.\n5. **Penerjemah Bahasa (Sederhana):** Untuk dokumen atau percakapan sehari-hari, teknologi penerjemah AI sudah sangat cepat dan cukup akurat.\n\n**Kabar baiknya:** \nAI tidak bisa menggantikan pekerjaan yang membutuhkan **empati, kreativitas tinggi, emosi, dan hubungan antarmanusia** (seperti guru, psikolog, dokter, seniman, atau pembuat keputusan bisnis). \n\nJadi, alih-alih takut, yuk kita belajar memanfaatkan AI sebagai \"asisten\" untuk mempermudah pekerjaan kita sehari-hari! Tetap semangat, ya! ✨"
+      ]
+    },
+    {
+      "tag": "auto_learned_8",
+      "patterns": [
+        "cabang AI ada apa saja?"
+      ],
+      "responses": [
+        "Halo! Pertanyaan yang bagus sekali. Biar mudah dibayangkan, AI (Kecerdasan Buatan) itu seperti pohon besar yang memiliki beberapa cabang utama. \n\nBerikut adalah cabang-cabang AI yang paling populer dan sering kita temui sehari-hari:\n\n1. **Machine Learning (Pembelajaran Mesin)**\n   * **Penjelasan mudah:** Cabang yang membuat komputer bisa belajar sendiri dari data, tanpa harus diprogram ulang.\n   * **Contoh:** Rekomendasi film di Netflix atau video di TikTok yang sesuai selera kamu.\n\n2. **Natural Language Processing / NLP (Pemrosesan Bahasa Alami)**\n   * **Penjelasan mudah:** Cabang yang membuat AI bisa memahami, menerjemahkan, dan menulis dalam bahasa manusia.\n   * **Contoh:** ChatGPT, Google Translate, atau asisten suara seperti Siri dan Google Assistant.\n\n3. **Computer Vision (Visi Komputer)**\n   * **Penjelasan mudah:** Cabang yang membuat AI bisa \"melihat\" dan memahami isi gambar atau video.\n   * **Contoh:** Fitur *Face ID* (buka kunci HP pakai wajah) atau pendeteksi objek pada mobil otonom (tanpa sopir).\n\n4. **Robotics (Robotika)**\n   * **Penjelasan mudah:** Menggabungkan AI dengan fisik robot agar bisa bergerak dan melakukan tugas fisik secara mandiri.\n   * **Contoh:** Robot pembersih debu di rumah atau robot perakit mobil di pabrik.\n\n5. **Expert Systems (Sistem Pakar)**\n   * **Penjelasan mudah:** AI yang diprogram dengan pengetahuan dari para ahli untuk membantu mengambil keputusan atau memecahkan masalah rumit.\n   * **Contoh:** AI yang membantu dokter mendiagnosis penyakit berdasarkan gejala pasien.\n\nSeru sekali, kan? Dari kelima cabang di atas, ada yang paling bikin kamu penasaran?"
+      ]
+    },
+    {
+      "tag": "auto_learned_9",
+      "patterns": [
+        "Kenapa penting belajar AI di 2026?"
+      ],
+      "responses": [
+        "Halo! Pertanyaan yang bagus sekali. 😊\n\nDi tahun 2026, belajar AI (Kecerdasan Buatan) itu sangat penting karena AI bukan lagi teknologi masa depan, melainkan **alat bantu sehari-hari** di hampir semua bidang. \n\nBerikut adalah beberapa alasan sederhananya:\n\n1. **Sama Seperti Belajar \"Internet\" Dulu:** Di tahun 2026, tidak bisa AI akan terasa seperti tidak bisa menggunakan internet atau komputer. AI sudah ada di semua industri (sekolah, kantor, bisnis, hingga seni).\n2. **Punya \"Asisten Pribadi\" 24 Jam:** AI bisa membantu kamu menyelesaikan tugas, menulis, membuat desain, hingga menganalisis data dengan jauh lebih cepat. Pekerjaan yang dulu butuh waktu seharian, kini bisa selesai dalam hitungan menit.\n3. **Modal Penting di Dunia Kerja:** Tenang, AI tidak akan merebut pekerjaanmu. Namun, orang yang **bisa menggunakan AI** akan jauh lebih dicari oleh perusahaan dibanding yang tidak bisa.\n4. **Sangat Mudah Dipelajari:** Sekarang, belajar AI tidak harus jago matematika atau *coding*. Kamu hanya perlu belajar cara \"mengobrol\" dan memberikan perintah yang tepat kepada AI (disebut *prompting*).\n\n**Kesimpulannya:** Belajar AI di 2026 akan membuat hidup dan pekerjaanmu jadi jauh lebih mudah, cepat, dan menyenangkan. \n\nYuk, jangan ragu untuk mulai mencoba dari hal-hal kecil sekarang! 🚀"
+      ]
+    },
+    {
+      "tag": "auto_learned_10",
+      "patterns": [
+        "Kenapa computer vision itu trendy?"
+      ],
+      "responses": [
+        "Halo! Pertanyaan yang menarik sekali. 😊\n\nSingkatnya, **Computer Vision** adalah teknologi yang membuat komputer atau *smartphone* bisa \"melihat\" dan memahami gambar atau video, mirip seperti cara kerja mata manusia. \n\nTeknologi ini sangat populer (*trendy*) saat ini karena tiga alasan utama:\n\n1. **Sangat Dekat dengan Keseharian Kita:** Tanpa sadar kita sering memakainya, seperti fitur Face ID untuk membuka kunci HP, filter seru di Instagram/TikTok, hingga scan kode QR.\n2. **Teknologi AI Makin Pintar:** Berkat kecerdasan buatan (AI) yang berkembang pesat, sekarang komputer bisa mengenali wajah, tulisan, dan objek di sekitar kita dengan sangat cepat dan akurat.\n3. **Membantu Industri Masa Depan:** Teknologi ini dipakai untuk hal-hal keren, mulai dari mobil yang bisa menyetir sendiri (*self-driving cars*), membantu dokter mendeteksi penyakit lewat foto rontgen, hingga kasir otomatis di toko modern.\n\nJadi, teknologi ini sangat *trendy* karena membuat hidup manusia menjadi jauh lebih praktis dan terasa seperti di film fiksi ilmiah! \n\nSemoga penjelasan ini membantu, ya! ✨"
+      ]
+    },
+    {
+      "tag": "auto_learned_11",
+      "patterns": [
+        "Pilihan 2 aja"
+      ],
+      "responses": [
+        "Pilihan yang mantap! 🚀 \n\n> **\"Hai! Selamat bergabung, ya. Yuk, kita mulai petualangan belajar NLP bareng-bareng!\"**\n\nNah, biar makin seru, apa nih hal pertama tentang NLP yang pengen kamu tahu? Atau ada topik tertentu yang mau kita bahas sekarang? Santai aja, kita belajar bareng-bareng dari dasar!"
+      ]
+    },
+    {
+      "tag": "auto_learned_12",
+      "patterns": [
+        "Buatkan aku roadmap 2 minggu untuk bisa membuat aplikasi ai pake openvino computer vision scan retakan terus nanti ada chatbot nlp yang kasih masukan"
+      ],
+      "responses": [
+        "Wah, proyek yang keren dan sangat bermanfaat! Perpaduan antara **Computer Vision** (deteksi retakan) dan **NLP** (chatbot pemberi solusi) ini sangat bisa diwujudkan dalam 2 minggu. \n\nYuk, kita bagi perjalanannya menjadi rencana harian yang santai tapi terarah untuk pemula:\n\n---\n\n### **Minggu 1: Deteksi Retakan (Computer Vision & OpenVINO)**\nFokus minggu ini adalah membuat sistem yang bisa mengenali retakan pada gambar.\n\n*   **Hari 1-2: Persiapan Alat**\n    *   Install Python, VS Code, dan OpenVINO Toolkit.\n    *   Pelajari dasar cara kerja OpenVINO (mengoptimalkan model AI agar berjalan cepat).\n*   **Hari 3-5: Cari & Jalankan Model**\n    *   Cari model deteksi retakan yang sudah jadi (bisa dari *Open Model Zoo* milik OpenVINO atau platform seperti Hugging Face/GitHub). Jadi, kamu tidak perlu membuat AI dari nol!\n*   **Hari 6-7: Uji Coba Scan**\n    *   Tulis kode Python sederhana untuk memasukkan foto retakan, lalu biarkan OpenVINO mendeteksi dan menandai retakan tersebut.\n\n---\n\n### **Minggu 2: Chatbot NLP & Penggabungan Aplikasi**\nFokus minggu ini adalah membuat chatbot dan menyatukannya dengan sistem deteksi minggu lalu.\n\n*   **Hari 8-10: Buat Chatbot Sederhana**\n    *   Buat logika chatbot sederhana berbasis teks (bisa pakai pustaka NLP seperti *Hugging Face* atau bahkan logika aturan sederhana dahulu). \n    *   Siapkan database solusi (misal: jika retak rambut -> solusinya cat elastis; jika retak struktur -> solusinya semen khusus).\n*   **Hari 11-12: Hubungkan CV dan NLP**\n    *   Buat sistem otomatis: Jika OpenVINO mendeteksi \"retakan besar\", data ini dikirim ke Chatbot, lalu Chatbot akan langsung menyapa user: *\"Halo! Saya mendeteksi retakan cukup besar. Sebaiknya gunakan semen instan tipe X...\"*\n*   **Hari 13-14: Buat Tampilan (UI) & Selesai!**\n    *   Gunakan **Streamlit** (pustaka Python yang sangat mudah untuk membuat web) untuk membungkus aplikasi kamu agar tampilannya cantik dan bisa diklik-klik.\n\n---\n\n**Tips Pemula:** Jangan khawatir soal coding yang rumit. Kuncinya adalah menggunakan model AI yang sudah jadi (*pre-trained model*), lalu kita rait bersama.\n\nBagaimana, siap kita mulai dari **Hari 1** untuk install OpenVINO-nya? 😊"
+      ]
+    }
+  ]
+}

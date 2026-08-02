@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NLP Chatbot Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="chat-container">
+      
+      <header class="chat-header">
+        <div class="bot-info">
+          <h1 id="bot-title">NLP Assistant</h1>
+          <p id="bot-status"><span class="status-dot"></span> Online • TF-IDF + Gemini API</p>
+        </div>
+
+        <div class="mode-toggle-container">
+          <span class="mode-label">Mode:</span>
+          <div class="mode-switch">
+            <button id="btn-mode-compact" class="mode-btn active" onclick="setResponseMode('compact')">Compact</button>
+            <button id="btn-mode-full" class="mode-btn" onclick="setResponseMode('full')">Full</button>
+          </div>
+        </div>
+      </header>
+
+      <main class="chat-messages" id="chat-messages">
+        
+        <div class="message bot-message">
+          <div class="message-content">
+            <p>Halo! Saya chatbot NLP sederhana. Ada yang ingin kamu tanyakan hari ini?</p>
+            <span class="message-meta">Sistem • Tag: salam</span>
+          </div>
+        </div>
+
+        <div class="message bot-message typing-indicator" id="typing-indicator" style="display: none;">
+          <div class="message-content">
+            <div class="dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+
+      </main>
+
+      <section class="suggestions-container">
+        <button class="suggestion-btn" onclick="sendSuggestion('Apa itu NLP?')">Apa itu NLP?</button>
+        <button class="suggestion-btn" onclick="sendSuggestion('Bagaimana chatbot ini bekerja?')">Cara Kerja Bot</button>
+        <button class="suggestion-btn" onclick="sendSuggestion('Siapa kamu?')">Siapa Kamu?</button>
+        <button class="suggestion-btn" onclick="sendSuggestion('Kenapa AI terhitung baru?')">Kenapa AI Baru?</button>
+      </section>
+
+      <footer class="chat-input-area">
+        <form id="chat-form" onsubmit="handleSendMessage(event)">
+          <input 
+            type="text" 
+            id="user-input" 
+            placeholder="Tulis pertanyaanmu di sini..." 
+            autocomplete="off" 
+            required 
+          />
+          <button type="submit" id="send-btn" aria-label="Kirim Pesan">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </form>
+      </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
