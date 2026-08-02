@@ -1,0 +1,43 @@
+{
+  "id": "context_20260802_182346",
+  "name": "Test",
+  "created_at": "2026-08-02T18:23:46.769342",
+  "messages": [
+    {
+      "sender": "user",
+      "text": "Halo\\",
+      "meta": null,
+      "source": null
+    },
+    {
+      "sender": "bot",
+      "text": "Halo! Ada yang bisa saya bantu hari ini?",
+      "meta": "Tag: salam • Skor Kemiripan: 100%",
+      "source": "⚡ Lokal (Cached)"
+    },
+    {
+      "sender": "user",
+      "text": "Kamu model nlp atau computer vision?",
+      "meta": null,
+      "source": null
+    },
+    {
+      "sender": "bot",
+      "text": "Halo lagi! 😊\n\nAku adalah model **Multimodal**. Artinya, aku menggabungkan **keduanya (NLP dan Computer Vision)**! \n\nBiar mudah dipahami, ini pembagian kemampuanku:\n1. **NLP (Natural Language Processing):** Aku bisa mengerti, menulis, dan mengobrol lewat teks denganmu (seperti percakapan kita saat ini).\n2. **Computer Vision:** Aku juga bisa \"melihat\", membaca, dan menganalisis gambar atau video yang kamu kirimkan ke aku.\n\nJadi, aku tidak hanya pintar mengolah kata-kata, tapi juga bisa memahami dunia visual. Keren, kan? Ada lagi yang ingin kamu tanyakan?  yang siap kubantu! 😊",
+      "meta": "Tag: auto_learned_19 • Skor Kemiripan: 100%",
+      "source": "Gemini AI (Tersimpan ke Dataset)"
+    },
+    {
+      "sender": "user",
+      "text": "Kamu model nlp atau computer vision?",
+      "meta": null,
+      "source": null
+    },
+    {
+      "sender": "bot",
+      "text": "Halo lagi! 😊\n\nAku adalah model **Multimodal**. Artinya, aku menggabungkan **keduanya (NLP dan Computer Vision)**! \n\nBiar mudah dipahami, ini pembagian kemampuanku:\n1. **NLP (Natural Language Processing):** Aku bisa mengerti, menulis, dan mengobrol lewat teks denganmu (seperti percakapan kita saat ini).\n2. **Computer Vision:** Aku juga bisa \"melihat\", membaca, dan menganalisis gambar atau video yang kamu kirimkan ke aku.\n\nJadi, aku tidak hanya pintar mengolah kata-kata, tapi juga bisa memahami dunia visual. Keren, kan? Ada lagi yang ingin kamu tanyakan?  yang siap kubantu! 😊",
+      "meta": "Tag: auto_learned_19 • Skor Kemiripan: 100%",
+      "source": "⚡ Lokal (Cached)"
+    }
+  ]
+}

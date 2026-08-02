@@ -10,22 +10,111 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
   </head>
   <body>
-    <div class="chat-container">
+    <div class="resize-handle resize-left"></div>
+    <div class="chat-container" id="chat-container">
       
       <header class="chat-header">
         <div class="bot-info">
           <h1 id="bot-title">NLP Assistant</h1>
-          <p id="bot-status"><span class="status-dot"></span> Online • TF-IDF + Gemini API</p>
+          <p id="bot-status"><span class="status-dot"></span> Online • TF-IDF + Auto_learn</p>
         </div>
 
-        <div class="mode-toggle-container">
-          <span class="mode-label">Mode:</span>
-          <div class="mode-switch">
-            <button id="btn-mode-compact" class="mode-btn active" onclick="setResponseMode('compact')">Compact</button>
-            <button id="btn-mode-full" class="mode-btn" onclick="setResponseMode('full')">Full</button>
+        <div class="header-controls">
+          <div class="mode-toggle-container">
+            <span class="mode-label">Mode:</span>
+            <div class="mode-switch">
+              <button id="btn-mode-compact" class="mode-btn active" onclick="setResponseMode('compact')">Compact</button>
+              <button id="btn-mode-full" class="mode-btn" onclick="setResponseMode('full')">Full</button>
+            </div>
           </div>
+
+          <button id="btn-image-settings" class="icon-btn" onclick="toggleImageSettings()" title="Image Settings">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+          </button>
+
+          <button id="btn-context-manager" class="icon-btn" onclick="toggleContextManager()" title="Saved Contexts">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+          </button>
         </div>
       </header>
+
+      <div id="context-manager-panel" class="side-panel" style="display: none;">
+        <div class="panel-header">
+          <h3>Saved Contexts</h3>
+          <button class="close-btn" onclick="toggleContextManager()">×</button>
+        </div>
+        <div class="panel-actions">
+          <button onclick="saveCurrentContext()" class="action-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            Save Current Chat
+          </button>
+        </div>
+        <div id="context-list" class="context-list">
+          <p class="empty-state">No saved contexts yet</p>
+        </div>
+      </div>
+
+      <div id="image-settings-panel" class="settings-panel" style="display: none;">
+        <div class="settings-header">
+          <h3>Image Generation Settings</h3>
+          <button class="close-btn" onclick="toggleImageSettings()">×</button>
+        </div>
+        <div class="settings-content">
+          <div class="setting-row">
+            <label class="toggle-label">
+              <input type="checkbox" id="image-mode-toggle" onchange="toggleImageMode()">
+              <span>Enable Image Generation</span>
+            </label>
+            <span id="image-status" class="status-text">Disabled</span>
+          </div>
+          <div id="api-key-section" style="display: none;">
+            <label for="image-provider">Provider:</label>
+            <select id="image-provider" class="provider-select">
+              <option value="replicate">Replicate (FLUX.1 Schnell) - Recommended</option>
+              <option value="gemini">Google Gemini (Imagen 3)</option>
+              <option value="stability">Stability AI (Ultra)</option>
+              <option value="custom">Custom API</option>
+            </select>
+            
+            <div id="standard-config">
+              <label for="image-api-key" id="api-key-label">Replicate API Key (optional if set in .env):</label>
+              <input type="password" id="image-api-key" placeholder="r8_...">
+            </div>
+            
+            <div id="custom-config" style="display: none;">
+              <label for="custom-url">API URL:</label>
+              <input type="text" id="custom-url" placeholder="https://api.example.com/v1/generate">
+              
+              <label for="custom-model">Model Name:</label>
+              <input type="text" id="custom-model" placeholder="stable-diffusion-xl">
+              
+              <label for="custom-temperature">Temperature:</label>
+              <input type="number" id="custom-temperature" placeholder="0.7" step="0.1" min="0" max="2" value="0.7">
+              
+              <label for="custom-api-key">API Key:</label>
+              <input type="password" id="custom-api-key" placeholder="your-api-key">
+            </div>
+            
+            <button onclick="saveImageSettings()" class="save-btn">Save & Enable</button>
+            
+            <p class="help-text">
+              <span id="provider-help">Get API key: <a href="https://replicate.com/account/api-tokens" target="_blank">replicate.com</a> (Free $5 credit)</span>
+            </p>
+          </div>
+        </div>
+      </div>
 
       <main class="chat-messages" id="chat-messages">
         
@@ -56,6 +145,14 @@
       </section>
 
       <footer class="chat-input-area">
+        <button id="btn-image-mode" class="mode-indicator" onclick="toggleInputMode()" style="display: none;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="input-mode-text">Text</span>
+        </button>
         <form id="chat-form" onsubmit="handleSendMessage(event)">
           <input 
             type="text" 
@@ -74,6 +171,7 @@
       </footer>
 
     </div>
+    <div class="resize-handle resize-right"></div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
   </body>

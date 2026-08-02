@@ -1,0 +1,22 @@
+{
+  "id": "context_20260802_192552",
+  "name": "Test3",
+  "created_at": "2026-08-02T19:25:52.465154",
+  "messages": [
+    {
+      "sender": "user",
+      "text": "Buatkan gambar cewe anime di cafe gen Jerman mata biru dan rambut blonde baju nya gaun simple biru.",
+      "meta": null,
+      "source": null
+    },
+    {
+      "sender": "bot",
+      "type": "image",
+      "imageData": {
+        "filename": "generated_20260802_192528.png",
+        "prompt": "Buatkan gambar cewe anime di cafe gen Jerman mata biru dan rambut blonde baju nya gaun simple biru.",
+        "url": "/static/generated/generated_20260802_192528.png"
+      }
+    }
+  ]
+}

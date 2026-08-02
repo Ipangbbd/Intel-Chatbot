@@ -1,11 +1,11 @@
-"""Flask App - Main web server and API endpoints"""
+# Flask App - Main web server and API endpoints
 
 import sys
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 from flask import Flask, render_template, request, jsonify
-from services import nlp_engine, gemini_service
+from services import nlp_engine, gemini_service, image_service, context_service
 from services.conversation_cache import get_cache
 import random
 
@@ -50,7 +50,7 @@ def _handle_chat(user_input):
             "response": answer,
             "intent": "error_api",
             "score": 0.0,
-            "source": "⚠️ Error API (Tidak Disimpan)",
+            "source": "Error API (Tidak Disimpan)",
         }
         return error_response
 
@@ -61,7 +61,7 @@ def _handle_chat(user_input):
         "response": answer,
         "intent": new_tag,
         "score": 100.0,
-        "source": "✨ Gemini AI (Tersimpan ke Dataset)",
+        "source": "Gemini AI (Tersimpan ke Dataset)",
     }
     
     conversation_cache.add_message(
@@ -131,8 +131,119 @@ def search_cache():
     })
 
 
+@app.route("/api/image/toggle", methods=["POST"])
+def toggle_image_mode():
+    data = request.get_json()
+    enabled = data.get("enabled", False)
+    api_key = data.get("api_key", "")
+    provider = data.get("provider", "replicate")
+    custom_config = data.get("custom_config")
+    
+    if enabled:
+        if not api_key:
+            api_key = None
+        
+        success = image_service.init_imagen_client(api_key, provider, custom_config)
+        if not success:
+            return jsonify({"error": "Gagal inisialisasi image generation"}), 400
+        
+        image_service.set_enabled(True)
+        return jsonify({
+            "message": "Image generation diaktifkan",
+            "enabled": True,
+            "provider": provider
+        })
+    else:
+        image_service.set_enabled(False)
+        return jsonify({"message": "Image generation dinonaktifkan", "enabled": False})
+
+
+@app.route("/api/image/status", methods=["GET"])
+def image_status():
+    return jsonify({"enabled": image_service.is_enabled()})
+
+
+@app.route("/api/image/generate", methods=["POST"])
+def generate_image():
+    data = request.get_json()
+    prompt = data.get("prompt", "").strip()
+    
+    if not prompt:
+        return jsonify({"error": "Prompt tidak boleh kosong"}), 400
+    
+    success, result = image_service.generate_image(prompt)
+    
+    if success:
+        return jsonify({
+            "success": True,
+            "image": result
+        })
+    else:
+        return jsonify({"error": result}), 400
+
+
+@app.route("/api/context/list", methods=["GET"])
+def list_contexts():
+    contexts = context_service.get_all_contexts()
+    return jsonify({"contexts": contexts})
+
+
+@app.route("/api/context/save", methods=["POST"])
+def save_context():
+    data = request.get_json()
+    name = data.get("name", "Untitled Context").strip()
+    messages = data.get("messages", [])
+    
+    if not messages:
+        return jsonify({"error": "Tidak ada pesan untuk disimpan"}), 400
+    
+    context_id = context_service.save_context(name, messages)
+    return jsonify({
+        "success": True,
+        "context_id": context_id,
+        "message": "Context berhasil disimpan"
+    })
+
+
+@app.route("/api/context/load/<context_id>", methods=["GET"])
+def load_context(context_id):
+    context = context_service.load_context(context_id)
+    
+    if not context:
+        return jsonify({"error": "Context tidak ditemukan"}), 404
+    
+    return jsonify(context)
+
+
+@app.route("/api/context/delete/<context_id>", methods=["DELETE"])
+def delete_context(context_id):
+    success = context_service.delete_context(context_id)
+    
+    if success:
+        return jsonify({"message": "Context berhasil dihapus"})
+    else:
+        return jsonify({"error": "Context tidak ditemukan"}), 404
+
+
+@app.route("/api/context/rename/<context_id>", methods=["PUT"])
+def rename_context(context_id):
+    data = request.get_json()
+    new_name = data.get("name", "").strip()
+    
+    if not new_name:
+        return jsonify({"error": "Nama tidak boleh kosong"}), 400
+    
+    success = context_service.rename_context(context_id, new_name)
+    
+    if success:
+        return jsonify({"message": "Context berhasil di-rename"})
+    else:
+        return jsonify({"error": "Context tidak ditemukan"}), 404
+
+
 if __name__ == "__main__":
     nlp_engine.initialize()
     gemini_service.init_client()
+    image_service.init_imagen_client()
     print("[START] Server berjalan di http://127.0.0.1:5000")
     app.run(host="127.0.0.1", port=5000, debug=True)

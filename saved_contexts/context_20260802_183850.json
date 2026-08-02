@@ -1,0 +1,13 @@
+{
+  "id": "context_20260802_183850",
+  "name": "Test2",
+  "created_at": "2026-08-02T18:38:50.066748",
+  "messages": [
+    {
+      "sender": "user",
+      "text": "buatkan aku gambar kucing memakai sombrero di taman.",
+      "meta": null,
+      "source": null
+    }
+  ]
+}
